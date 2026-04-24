@@ -133,16 +133,19 @@ export function PaperManagementList({
       {items.map((paper) => (
         <div
           key={paper.id}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4"
+          className="academic-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4"
         >
           <div className="min-w-0">
             <a
               href={mode === "active" ? `/papers/${paper.id}` : undefined}
-              className="block text-sm font-semibold text-slate-950"
+              className="block text-[15px] font-semibold text-slate-950"
             >
               {paper.title}
             </a>
             <p className="mt-1 text-sm text-slate-500">{paper.sourceFileName}</p>
+            <p className="mt-2 text-xs uppercase tracking-[0.16em] text-slate-400">
+              状态：{paper.status}
+            </p>
             {mode === "trash" && paper.purgeAfterAt ? (
               <p className="mt-2 text-xs text-rose-600">
                 将在 {new Date(paper.purgeAfterAt).toLocaleDateString()} 后自动清理
@@ -154,7 +157,7 @@ export function PaperManagementList({
               <button
                 type="button"
                 onClick={() => trashPaper(paper.id)}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
               >
                 <Trash2 className="h-4 w-4" />
                 删除
@@ -164,7 +167,7 @@ export function PaperManagementList({
                 <button
                   type="button"
                   onClick={() => restorePaper(paper.id)}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
                 >
                   <RotateCcw className="h-4 w-4" />
                   恢复
@@ -172,7 +175,7 @@ export function PaperManagementList({
                 <button
                   type="button"
                   onClick={() => permanentlyDeletePaper(paper.id)}
-                  className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+                  className="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700 transition hover:border-rose-300 hover:bg-rose-100"
                 >
                   <XCircle className="h-4 w-4" />
                   彻底删除

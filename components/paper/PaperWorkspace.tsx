@@ -443,11 +443,11 @@ export function PaperWorkspace({
 
   return (
     <div className="space-y-4 pt-20">
-      <div className="fixed left-1/2 top-4 z-30 w-[min(1200px,calc(100vw-2rem))] -translate-x-1/2 rounded-[28px] border border-white/70 bg-white/92 px-4 py-3 shadow-[0_22px_80px_-45px_rgba(15,23,42,0.45)] backdrop-blur">
+      <div className="fixed left-1/2 top-4 z-30 w-[min(1280px,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg">
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
           >
             <ArrowLeft className="h-4 w-4" />
             返回首页
@@ -466,10 +466,10 @@ export function PaperWorkspace({
                 key={item.key}
                 type="button"
                 onClick={() => setActivePanel(active ? null : (item.key as typeof activePanel))}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition ${
                   active
-                    ? "border-violet-200 bg-violet-50 text-violet-700"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-blue-200 bg-blue-50 text-blue-700"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -478,7 +478,7 @@ export function PaperWorkspace({
             );
           })}
           <div className="ml-auto flex items-center gap-2">
-            <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2">
+            <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2">
               <Search className="h-4 w-4 text-slate-400" />
               <input
                 value={searchQuery}
@@ -491,13 +491,13 @@ export function PaperWorkspace({
             <button
               type="button"
               onClick={() => setActivePanel("search")}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
               <Search className="h-4 w-4" />
               搜索
             </button>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
             <PanelRightOpen className="h-3.5 w-3.5" />
             顶部工具条保持可见，右侧面板按需打开
           </div>
@@ -505,22 +505,22 @@ export function PaperWorkspace({
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-[36px] border border-white/60 bg-white/80 p-6 shadow-[0_32px_120px_-60px_rgba(15,23,42,0.4)] backdrop-blur">
+        <div className="academic-card rounded-2xl p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
               <BadgeCheck className="h-3.5 w-3.5" />
               论文工作台
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
               状态：{paper.status}
             </span>
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">{paper.title}</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-500">
-            在左侧阅读区选中文本后，可以为内容加彩色下划线并生成分析；右侧会保存局部分析和全局赏析，支持继续追问。
+          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-slate-950">{paper.title}</h1>
+          <p className="mt-3 max-w-4xl text-[15px] leading-8 text-slate-600">
+            在左侧阅读区进行精读、批注与对照阅读；右侧用于全文赏析、局部分析、自由问答与搜索回看。整体结构参考学术阅读工作台，而非普通聊天界面。
           </p>
           {paper.status === "PROCESSING" ? (
-            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800">
+            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800">
               <div className="inline-flex items-center gap-2 font-medium">
                 <RefreshCw className={`h-4 w-4 ${refreshingPaper ? "animate-spin" : ""}`} />
                 论文正在后台处理中
@@ -533,7 +533,7 @@ export function PaperWorkspace({
                   type="button"
                   onClick={handleManualRefresh}
                   disabled={refreshingPaper}
-                  className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-800 transition hover:border-amber-400 disabled:opacity-70"
+                  className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-800 transition hover:border-amber-400 disabled:opacity-70"
                 >
                   <RefreshCw className={`h-4 w-4 ${refreshingPaper ? "animate-spin" : ""}`} />
                   {refreshingPaper ? "刷新中..." : "检查状态并刷新"}
@@ -542,7 +542,7 @@ export function PaperWorkspace({
             </div>
           ) : null}
           {paper.status === "FAILED" ? (
-            <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-700">
+            <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-700">
               <div className="inline-flex items-center gap-2 font-medium">
                 <TriangleAlert className="h-4 w-4" />
                 论文处理失败

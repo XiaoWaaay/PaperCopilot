@@ -237,6 +237,14 @@ export async function createOrRefreshGlobalAnalysis(
     },
   });
 
+  if (paper.status !== "READY") {
+    throw new Error("论文仍在处理中或解析失败，暂时无法生成全文赏析");
+  }
+
+  if (paper.blocks.length === 0) {
+    throw new Error("论文正文尚未成功解析，当前没有可供赏析的正文内容。请重新上传 PDF，或先检查该文件是否能被正常提取文本。");
+  }
+
   const searchResults = await safeSearchAcademicContext(
     `${paper.title} paper contributions writing analysis`,
     llmConfig,
@@ -320,12 +328,24 @@ export async function appendThreadMessage(
   const searchResults = useSearch
     ? await safeSearchAcademicContext(`${thread.paper.title} ${content}`, llmConfig)
     : [];
-  const history = thread.messages
-    .map((message) => `${message.role}: ${message.content}`)
-    .join("\n\n");
+  const history: Array<{ role: "user" | "assistant"; content: string }> = thread.messages.map(
+    (message) => ({
+      role: message.role === MessageRole.USER ? "user" : "assistant",
+      content: message.content,
+    }),
+  );
+  const normalizedHistory: Array<{ role: "user" | "assistant"; content: string }> = globalContext
+    ? [
+        {
+          role: "assistant" as const,
+          content: `全文全局赏析摘要：${globalContext}`,
+        },
+        ...history,
+      ]
+    : history;
   const prompt = buildFollowupPrompt({
     paperTitle: thread.paper.title,
-    history: `${globalContext ? `全文预分析：${globalContext}\n\n` : ""}${history}`,
+    history: normalizedHistory,
     question: content,
     searchContext: searchResults.map((item) => `${item.title}: ${item.snippet}`).join("\n"),
   });

@@ -123,11 +123,21 @@ export async function createPaperFromUpload(
     },
   });
 
-  void processPaperUpload(paper.id, file.name, filePath, llmConfig);
+  await processPaperUpload(paper.id, file.name, filePath, llmConfig);
+
+  const finalPaper = await prisma.paper.findUniqueOrThrow({
+    where: { id: paper.id },
+    select: {
+      id: true,
+      status: true,
+      errorMessage: true,
+    },
+  });
 
   return {
-    paperId: paper.id,
-    status: PaperStatus.PROCESSING,
+    paperId: finalPaper.id,
+    status: finalPaper.status,
+    errorMessage: finalPaper.errorMessage,
   };
 }
 
@@ -139,6 +149,11 @@ export async function processPaperUpload(
 ) {
   try {
     const parsed = await parsePdfDocument(filePath, fileName);
+
+    if (parsed.pages.length === 0 || parsed.blocks.length === 0) {
+      throw new Error("未能从该 PDF 中提取到可用正文内容");
+    }
+
     const translatedBlocks: Array<{
       paperId: string;
       pageNumber: number;

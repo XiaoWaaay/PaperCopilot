@@ -5,9 +5,10 @@ import { safeJsonParse } from "@/lib/utils";
 type LocalAnalysisShape = {
   summary?: string;
   meaning?: string;
+  strengths?: string[];
+  writingAndStylisticLessons?: string[];
   innovationPoints?: string[];
   technicalNotes?: string[];
-  relatedContextFromSearch?: string[];
   limitationsOrCautions?: string[];
 };
 
@@ -43,9 +44,10 @@ export function LocalAnalysisSummary({
     ? {
         summary: normalizeText(parsed.summary),
         meaning: normalizeText(parsed.meaning),
+        strengths: normalizeTextList(parsed.strengths),
+        writingAndStylisticLessons: normalizeTextList(parsed.writingAndStylisticLessons),
         innovationPoints: normalizeTextList(parsed.innovationPoints),
         technicalNotes: normalizeTextList(parsed.technicalNotes),
-        relatedContextFromSearch: normalizeTextList(parsed.relatedContextFromSearch),
         limitationsOrCautions: normalizeTextList(parsed.limitationsOrCautions),
       }
     : null;
@@ -60,9 +62,10 @@ export function LocalAnalysisSummary({
 
   const sections = [
     { title: "含义概述", body: normalized.summary || normalized.meaning },
+    { title: "值得学习的优点", items: normalized.strengths },
+    { title: "写作与表达借鉴", items: normalized.writingAndStylisticLessons },
     { title: "创新点", items: normalized.innovationPoints },
     { title: "技术要点", items: normalized.technicalNotes },
-    { title: "联网补充", items: normalized.relatedContextFromSearch },
     { title: "局限与提醒", items: normalized.limitationsOrCautions },
   ];
 

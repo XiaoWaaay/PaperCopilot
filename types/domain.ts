@@ -19,19 +19,20 @@ export type SearchResult = {
 export type LocalAnalysisPayload = {
   summary: string;
   meaning: string;
+  strengths: string[];
+  writingAndStylisticLessons: string[];
   innovationPoints: string[];
   technicalNotes: string[];
-  relatedContextFromSearch: string[];
   limitationsOrCautions: string[];
 };
 
 export type GlobalAnalysisPayload = {
   paperOverview: string;
   problemsSolved: string[];
+  majorStrengths: string[];
   majorInnovations: string[];
-  writingStrengths: string[];
-  writingTechniques: string[];
-  sectionBreakdown: string[];
+  narrativeStrategy: string[];
+  learnableTemplates: string[];
   sectionCoherence: string[];
   possibleWeaknesses: string[];
 };

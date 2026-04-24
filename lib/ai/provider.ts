@@ -108,19 +108,20 @@ function extractOpenAiCompatibleText(response: unknown) {
 const localSchema = z.object({
   summary: z.string(),
   meaning: z.string(),
+  strengths: z.array(z.string()),
+  writingAndStylisticLessons: z.array(z.string()),
   innovationPoints: z.array(z.string()),
   technicalNotes: z.array(z.string()),
-  relatedContextFromSearch: z.array(z.string()),
   limitationsOrCautions: z.array(z.string()),
 });
 
 const globalSchema = z.object({
   paperOverview: z.string(),
   problemsSolved: z.array(z.string()),
+  majorStrengths: z.array(z.string()),
   majorInnovations: z.array(z.string()),
-  writingStrengths: z.array(z.string()),
-  writingTechniques: z.array(z.string()),
-  sectionBreakdown: z.array(z.string()),
+  narrativeStrategy: z.array(z.string()),
+  learnableTemplates: z.array(z.string()),
   sectionCoherence: z.array(z.string()),
   possibleWeaknesses: z.array(z.string()),
 });
@@ -370,9 +371,12 @@ export async function generateLocalAnalysis(
   return {
     summary: `该片段主要讨论：${truncate(selectedText, 80)}`,
     meaning: "这段内容通常用于解释研究动机、方法设计或实验结论，适合结合上下文继续深读。",
+    strengths: ["该片段可能包含值得学习的论证组织或表达策略，建议结合上下文继续确认。"],
+    writingAndStylisticLessons: [
+      "建议重点观察作者如何压缩信息密度、安排句间衔接，并思考哪些表达可迁移到自己的写作中。",
+    ],
     innovationPoints: ["候选创新点需要结合全文问题设定与实验结果继续确认。"],
     technicalNotes: ["建议关注该片段中的任务定义、模型模块和评价指标。"],
-    relatedContextFromSearch: searchContext.length > 0 ? searchContext : ["当前未获取到额外联网资料。"],
     limitationsOrCautions: ["单独解读局部片段可能忽略论文整体设定与实验条件。"],
   };
 }
@@ -390,10 +394,10 @@ export async function generateGlobalAnalysis(
   return {
     paperOverview: `${title} 的全局分析已生成示例结果，当前环境未配置真实模型时会返回占位内容。`,
     problemsSolved: ["识别论文要解决的核心问题和应用场景。"],
+    majorStrengths: ["这篇论文最值得学习的地方通常在于问题定义、结构安排或实验组织方式。"],
     majorInnovations: ["梳理论文提出的方法、框架或实验设计的新意。"],
-    writingStrengths: ["结构清晰，适合按问题、方法、实验、结论进行层次化阅读。"],
-    writingTechniques: ["优先关注摘要、导言、方法总览和实验小结的写作衔接。"],
-    sectionBreakdown: ["首版示例建议结合摘要、方法、实验、结论四部分建立阅读框架。"],
+    narrativeStrategy: ["优先关注作者如何从研究缺口切入，再过渡到方法与实验验证。"],
+    learnableTemplates: ["建议抽取摘要、导言和实验总结中的句式与章节组织模板。"],
     sectionCoherence: ["章节关系通常围绕问题提出、方案设计、实验验证和结论收束展开。"],
     possibleWeaknesses: ["需要结合实验设置、消融实验和相关工作比较判断论文不足。"],
   };
