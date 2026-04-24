@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum PaperStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum ParseSource {
+  TEXT
+  OCR
+  OCR_UNAVAILABLE
+}
+
+enum SourceLanguage {
+  ZH
+  EN
+  MIXED
+  UNKNOWN
+}
+
+enum ThreadType {
+  LOCAL
+  GLOBAL
+  GENERAL
+}
+
+enum ThreadStatus {
+  IDLE
+  GENERATING
+  READY
+  FAILED
+}
+
+enum MessageRole {
+  SYSTEM
+  USER
+  ASSISTANT
+  TOOL
+}
+
+model Paper {
+  id             String               @id @default(cuid())
+  title          String
+  sourceFileName String
+  filePath       String
+  status         PaperStatus          @default(UPLOADED)
+  sourceLanguage SourceLanguage       @default(UNKNOWN)
+  pageCount      Int                  @default(0)
+  abstract       String?
+  errorMessage   String?
+  deletedAt      DateTime?
+  purgeAfterAt   DateTime?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  pages          PaperPage[]
+  blocks         PaperBlock[]
+  highlights     Highlight[]
+  threads        AnalysisThread[]
+  preferences    SavedViewPreference[]
+}
+
+model PaperPage {
+  id            String      @id @default(cuid())
+  paperId       String
+  pageNumber    Int
+  textContent   String
+  ocrTextContent String?
+  parseSource   ParseSource @default(TEXT)
+  paper         Paper       @relation(fields: [paperId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, pageNumber])
+}
+
+model PaperBlock {
+  id             String   @id @default(cuid())
+  paperId        String
+  pageNumber     Int
+  blockIndex     Int
+  sectionTitle   String?
+  originalText   String
+  translatedText String?
+  charStart      Int
+  charEnd        Int
+  paper          Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, blockIndex])
+}
+
+model Highlight {
+  id          String           @id @default(cuid())
+  paperId     String
+  color       String
+  quoteText   String
+  noteSummary String?
+  anchorData  Json
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  paper       Paper            @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  thread      AnalysisThread?
+}
+
+model AnalysisThread {
+  id           String            @id @default(cuid())
+  paperId       String
+  highlightId   String?          @unique
+  type          ThreadType
+  title         String
+  status        ThreadStatus     @default(IDLE)
+  isCollapsed   Boolean          @default(false)
+  saved         Boolean          @default(true)
+  archived      Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  paper         Paper            @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  highlight     Highlight?       @relation(fields: [highlightId], references: [id], onDelete: SetNull)
+  messages      AnalysisMessage[]
+}
+
+model AnalysisMessage {
+  id            String      @id @default(cuid())
+  threadId      String
+  role          MessageRole
+  content       String
+  searchContext Json?
+  createdAt     DateTime    @default(now())
+  thread        AnalysisThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+}
+
+model SavedViewPreference {
+  id                 String   @id @default(cuid())
+  paperId            String?
+  defaultHighlightColor String @default("#2563eb")
+  languageMode       String   @default("bilingual")
+  sidebarWidth       Int      @default(420)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  paper              Paper?   @relation(fields: [paperId], references: [id], onDelete: Cascade)
+}
